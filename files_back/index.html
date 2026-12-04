@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Простой пасьянс Косынка с добором по одной карте.">
+    <title>Ах! Пасьянс!</title>
+    <link rel="stylesheet" href="styles.css">    
+    <link rel="icon" href="../files_back/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <h1>Ах! Пасьянс!</h1>
+            <p>Классическая косынка · добор по одной карте</p>
+        </header>
+
+        <!-- Раскладка повторяет исходную схему: дом, колода, игровое поле и меню справа. -->
+        <table class="game-layout" aria-label="Игровое поле пасьянса">
+            <colgroup>
+                <col class="main-column">
+                <col class="main-column">
+                <col class="menu-column">
+            </colgroup>
+            <tbody>
+                <tr class="top-row">
+                    <td id="home" class="game-cell">
+                        <div class="area-heading">Дом</div>
+                        <div id="foundations" class="pile-row" aria-label="Четыре стопки дома"></div>
+                    </td>
+                    <td id="koloda" class="game-cell">
+                        <div class="area-heading">Колода</div>
+                        <div class="pile-row stock-row">
+                            <div class="pile-wrap">
+                                <button id="stockButton" class="pile-button" type="button" aria-label="Взять карту из колоды">
+                                    <img id="stockImage" src="../images/cards/rubashka_0.png" alt="Закрытая колода">
+                                </button>
+                                <span id="stockCount" class="pile-caption">0</span>
+                            </div>
+                            <div class="pile-wrap">
+                                <div id="wastePile" class="pile-slot" aria-label="Сброс карт"></div>
+                                <span class="pile-caption">Сброс</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td id="right_menu" class="game-cell" rowspan="2">
+                        <aside class="side-menu" aria-label="Игровое меню">
+                            <h2>Меню</h2>
+
+                            <div class="action-slot">
+                                <button id="undoButton" class="menu-button undo-button" type="button" data-action="undo-move" hidden>
+                                    <span class="button-icon" aria-hidden="true">↶</span>
+                                    Отменить ход
+                                </button>
+                                <button id="autoFinishButton" class="menu-button auto-finish-button" type="button" data-action="auto-finish" hidden>
+                                    <span class="button-icon" aria-hidden="true">✓</span>
+                                    Автозавершение
+                                </button>
+                            </div>
+
+                            <button id="newGameButton" class="menu-button primary-button" type="button">
+                                <span class="button-icon" aria-hidden="true">↻</span>
+                                Новая игра
+                            </button>
+
+                            <div class="timer-panel">
+                                <span class="timer-label">Время партии</span>
+                                <strong id="timerDisplay" class="timer-value">00:00:00</strong>
+                            </div>
+
+                            <div class="menu-divider"></div>
+
+                            <button class="menu-button" type="button" data-action="open-music">
+                                <span class="button-icon" aria-hidden="true">♫</span>
+                                Музыка: <span id="musicGenreLabel">Бумер</span>
+                            </button>
+                            <button id="musicToggleButton" class="subtle-button" type="button" data-action="toggle-music">
+                                Включить музыку
+                            </button>
+
+                            <div class="volume-controls" aria-label="Настройки громкости">
+                                <label class="volume-control" for="musicVolumeSlider">
+                                    <span class="volume-label">Музыка <output id="musicVolumeValue">55%</output></span>
+                                    <input id="musicVolumeSlider" type="range" min="0" max="100" step="1" value="55">
+                                </label>
+                                <label class="volume-control" for="soundVolumeSlider">
+                                    <span class="volume-label">Звуки интерфейса <output id="soundVolumeValue">30%</output></span>
+                                    <input id="soundVolumeSlider" type="range" min="0" max="100" step="1" value="30">
+                                </label>
+                            </div>
+
+                            <button class="menu-button" type="button" data-action="open-backs">
+                                <span class="button-icon" aria-hidden="true">▧</span>
+                                Рубашки карт
+                            </button>
+                            <button class="menu-button" type="button" data-action="open-backgrounds">
+                                <span class="button-icon" aria-hidden="true">▤</span>
+                                Фон стола
+                            </button>
+
+                            <div class="menu-divider"></div>
+
+                            <button class="menu-button" type="button" data-action="open-records">
+                                <span class="button-icon" aria-hidden="true">★</span>
+                                Таблица рекордов
+                            </button>
+
+                            <p id="musicStatus" class="menu-hint">Музыка выключена</p>
+                            <p class="menu-hint rules-hint">Перетаскивай открытые карты мышью. Двойной щелчок отправляет карту в дом, если ход возможен.</p>
+                        </aside>
+                    </td>
+                </tr>
+                <tr>
+                    <td id="game_pole" class="game-cell" colspan="2">
+                        <div class="area-heading board-heading">Игровое поле</div>
+                        <div id="tableau" class="tableau" aria-label="Семь столбцов карт"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <footer class="page-footer">
+            <span>Ах! Пасьянс!</span>
+            <span>Результаты побед сохраняются в этом браузере</span>
+        </footer>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay hidden" aria-hidden="true">
+        <section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="modalCloseButton" class="modal-close" type="button" aria-label="Закрыть окно">×</button>
+            <h2 id="modalTitle" class="modal-title">Окно</h2>
+            <div id="modalBody" class="modal-body"></div>
+            <div id="modalFooter" class="modal-footer"></div>
+        </section>
+    </div>
+
+    <noscript>Для игры необходимо включить JavaScript в браузере.</noscript>
+    <script src="javascript.js"></script>
+</body>
+</html>

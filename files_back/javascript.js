@@ -108,11 +108,11 @@ const MUSIC_GENRES = {
             "2Pac feat. Snoop Doggy Dogg - 2 Of Amerikaz Most Wanted.mp3",
             "9 ГРАММ - Плановая.mp3",
             "Chernyshst - Азлк 412.mp3",
+            "Dr. Dre feat. Snoop Dogg - Still D.R.E..mp3",
             "Dr. Dre feat. Snoop Dogg - The Next Episode.mp3",
             "Dr.Dre feat Snoop Dogg - Smoke weed every day.mp3",
             "Guf и Баста - Ростов Краснодар.mp3",
             "ILWT_Как_Ипполит_разбил_щщи_Лукашину.mp3",
-            "Snoop Dogg Ft. Wiz Khalifa - That (1).mp3",
             "Snoop Dogg Ft. Wiz Khalifa - That.mp3",
             "Tha Dogg Pound - Cali Iz Active.mp3",
             "ZippO - Остаток слов.mp3",
@@ -122,7 +122,7 @@ const MUSIC_GENRES = {
             "НКРБК - РепЧик Ахтырский.mp3",
             "Помидоры - Smoke (SpEeD uP) (1).mp3",
             "Тимати - Лада Седан.mp3",
-            "Ярмак - ТЛ.mp3"
+            "Ярмак - ТП.mp3"
         ]
     },
     robots: {
@@ -1323,6 +1323,7 @@ function toggleMusic() {
             musicToggleButton.textContent = "Выключить музыку";
         }).catch(() => {
             musicStatus.textContent = "Не удалось включить музыку";
+            console.warn("Не запустилас песня: " + selectedGenre);
         });
     } else {
         musicPlayer.pause();
